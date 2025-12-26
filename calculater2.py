@@ -36,11 +36,6 @@ def save_history(expr, result):
     with open(history_file, "a") as f:
         f.write(f"{expr} = {result}\n")
 
-# ---------------- SAVE STATS ----------------
-def save_stats():
-    with open(stats_file, "w") as f:  # create or overwrite file
-        f.write(f"{total_calculations}\n")
-        f.write(f"{error_count}\n")
 
 # ---------------- CALCULATION ----------------
 def calculate():
@@ -66,7 +61,7 @@ def calculate():
 
         save_history(input_entry.get(), result)
         total_calculations += 1
-        save_stats()  # update stats file
+
 
     except:
         error_count += 1
@@ -74,7 +69,7 @@ def calculate():
         output_entry.delete(0, END)
         output_entry.insert(0, "Error")
         output_entry.config(state="readonly")
-        save_stats()  # update stats file
+        
 
 # ---------------- SHOW HISTORY ----------------
 def show_history():
@@ -89,20 +84,11 @@ def show_history():
 
 # ---------------- SHOW STATS ----------------
 def show_stats():
-    try:
-        with open(stats_file, "r") as f:
-            lines = f.readlines()
-            if len(lines) >= 2:
-                total = lines[0].strip()
-                errors = lines[1].strip()
-            else:
-                total = errors = 0
-    except:
-        total = errors = 0
-    messagebox.showinfo("Stats", f"Total Calculations: {total}\nErrors: {errors}")
+   
+    messagebox.showinfo("Stats", f"Total Calculations: {total_calculations}\nErrors: {error_count}")
 
 def exit_app():
-    save_stats()  # ensure stats are saved before exiting
+ 
     root.quit()
 
 # ---------------- MENU ----------------
